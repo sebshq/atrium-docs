@@ -118,3 +118,91 @@ const spaces = document.getElementById('spaces');
 // Sections rise into view once.
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+
+// Scroll: one frame loop sets how far things have come into view, which step each story is on, and which words are lit.
+{
+  const hero = document.querySelector('.hero');
+  const stories = [...document.querySelectorAll('.scrolly')];
+  // Big text splits into words that light up as the line passes up the screen.
+  const texts = [...document.querySelectorAll('.words')].map(p => {
+    p.innerHTML = p.textContent.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<span class="w">${w}</span>`).join('');
+    return [p, [...p.querySelectorAll('.w')]];
+  });
+  // The journal's lines: a symbol and a time for each step.
+  const journal = [...document.querySelectorAll('#bujo .j-lines li')].map(li => ({ li, s: [...li.dataset.s], t: li.querySelector('time').dataset.t.split('|'), i: li.querySelector('i'), time: li.querySelector('time') }));
+  const setJournal = step => journal.forEach(({ li, s, t, i, time }) => {
+    if (i.textContent !== s[step]) { i.textContent = s[step]; i.classList.remove('flip'); void i.offsetWidth; i.classList.add('flip'); }
+    time.textContent = t[step] || '';
+    li.classList.toggle('done', s[step] === '×');
+    li.classList.toggle('moved', s[step] === '>');
+  });
+  setJournal(reduce ? 2 : 0);
+  // The file's lines come in once it's in view.
+  const file = document.querySelector('.file');
+  const fio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && file.classList.add('in')), { threshold: 0.3 });
+  if (file) fio.observe(file);
+
+  // Headings: each word in a mask of its own, rising in turn. Emphasis stays around its words.
+  let n = 0;
+  const mask = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) return f.append(w);
+        const m = el('span', 'mask'); const inner = el('span'); inner.textContent = w; inner.style.setProperty('--i', n++); m.append(inner); f.append(m);
+      });
+      c.replaceWith(f);
+    } else mask(c);
+  });
+  document.querySelectorAll('.intro h2, .feature h3, .price-card h2').forEach(h => { n = 0; mask(h); });
+  // Module cells come in one after another, and a soft light follows the pointer across the grid.
+  const grid = document.querySelector('.modules');
+  grid?.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
+  grid?.addEventListener('pointermove', e => grid.querySelectorAll('li').forEach(li => {
+    const r = li.getBoundingClientRect();
+    li.style.setProperty('--mx', `${e.clientX - r.left}px`); li.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+  grid?.addEventListener('pointerleave', () => grid.querySelectorAll('li').forEach(li => li.style.removeProperty('--mx')));
+  const bar = document.querySelector('.topbar');
+
+  const frame = () => {
+    const vh = innerHeight;
+    bar.classList.toggle('solid', scrollY > vh * 0.6);
+    hero.style.setProperty('--out', Math.min(1, Math.max(0, scrollY / (vh * 0.8))).toFixed(3));
+    for (const m of document.querySelectorAll('.feature .shot, .feature .demo, .gallery .tile, .price-card')) {
+      const r = m.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;
+      m.style.setProperty('--in', Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6))).toFixed(3));
+    }
+    for (const s of stories) {
+      const r = s.getBoundingClientRect();
+      const n = +s.dataset.steps;
+      const p = Math.min(0.999, Math.max(0, -r.top / (r.height - vh)));
+      const step = Math.floor(p * n);
+      if (s.dataset.step !== String(step)) {
+        s.dataset.step = step;
+        s.querySelectorAll('.steps li').forEach((li, i) => li.classList.toggle('on', i === step));
+        if (s.id === 'bujo') setJournal(step);
+      }
+      // The timer fills through its own step.
+      if (s.id === 'flow' && step === 0) s.style.setProperty('--timer', (p * n).toFixed(3));
+      if (s.id === 'flow') s.querySelector('.mins').textContent = step === 0 ? `${String(Math.ceil(25 * (1 - p * n))).padStart(2, '0')}:00` : '00:00';
+    }
+    for (const [p, ws] of texts) {
+      const r = p.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const lit = Math.round(t * ws.length);
+      ws.forEach((w, i) => w.classList.toggle('lit', i < lit));
+    }
+  };
+  if (reduce) {
+    stories.forEach(s => { s.dataset.step = s.dataset.steps - 1; s.querySelectorAll('.steps li').forEach(li => li.classList.add('on')); });
+    texts.forEach(([, ws]) => ws.forEach(w => w.classList.add('lit')));
+  } else {
+    let queued = false;
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } }, { passive: true });
+    addEventListener('resize', frame);
+    frame();
+  }
+}

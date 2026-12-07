@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atrium: a room for your day</title>
-<meta name="description" content="Atrium turns Obsidian into a home page built around your day: the daily note, agenda, weather, music and more, as cards you arrange however you like.">
-<meta property="og:title" content="Atrium: a room for your day">
-<meta property="og:description" content="A home page for Obsidian, built around your day.">
+<title>Atrium: an operating system that runs on your notes</title>
+<meta name="description" content="Atrium is a set of apps for your day: calendar, tasks, journal, timer, music, podcasts and more, all working from the same plain text notes on your computer.">
+<meta property="og:title" content="Atrium: an operating system that runs on your notes">
+<meta property="og:description" content="A set of apps for your day, all working from the same plain text notes.">
 <meta property="og:image" content="{{{siteURL}}}/_assets/ws-atmospheric.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="blot-cache-id" content="{{cacheID}}">
@@ -20,6 +20,7 @@
 <header class="topbar">
   <a class="brand" href="/">Atrium<span>.md</span></a>
   <nav>
+    <a href="#journal">How it works</a>
     <a href="#workspaces">Workspaces</a>
     <a href="#features">Tour</a>
     <a href="#modules">Modules</a>
@@ -35,9 +36,9 @@
     
   </div>
   <div class="hero-copy">
-    <p class="eyebrow">For Obsidian</p>
-    <h1>A room for <em>your day.</em></h1>
-    <p class="lede">Open Obsidian and land somewhere nice: today's note, your agenda, the weather and a song, arranged however you like.</p>
+    <p class="eyebrow">Beta · For Obsidian</p>
+    <h1>An operating system <em>that runs on your notes.</em></h1>
+    <p class="lede">Atrium is a set of apps for your day: calendar, tasks, journal, timer, music, podcasts and more. They all work from the same plain text files on your computer. Tick a task and it's logged in today's journal. Finish a focus session and it's written down. Look back a year later and it's all there, in notes any app can read. The apps work together because they share your data, and that data stays yours.</p>
     <div class="cta">
       <a class="btn" href="https://obsidian.md/plugins?id=atrium">Install Atrium</a>
       <a class="btn ghost" href="#workspaces">See the workspaces</a>
@@ -46,10 +47,87 @@
   <div class="chips" id="chips" aria-label="Workspaces"></div>
 </section>
 
+<section id="journal" class="block">
+  <div class="intro reveal">
+    <h2>Plan the day. Do it. <em>Look back.</em></h2>
+    <p>Atrium follows the rhythm of a bullet journal.</p>
+  </div>
+</section>
+<section class="scrolly" data-steps="3" id="bujo">
+  <div class="pin">
+    <ol class="steps">
+      <li><b>Plan.</b> Each day starts with a plan: the Planner gathers what's due, what's scheduled and what's overdue, from every note.</li>
+      <li><b>Do.</b> Through the day you work from that plan, and everything you finish is logged in today's note with its time.</li>
+      <li><b>Look back.</b> In the evening, the Daily Log shows what you did and the Planner shows what's left. Move an unfinished task to another day and it stays behind marked migrated, with a link to where it went, as in a paper journal.</li>
+    </ol>
+    <figure class="journal" aria-hidden="true">
+      <p class="j-date">Sunday, December 6</p>
+      <ul class="j-lines">
+        <li data-s="•××"><i></i><span>Draft the intro</span><time data-t="|9:42 AM|9:42 AM"></time></li>
+        <li data-s="○××"><i></i><span>10:00 AM Standup</span><time data-t="|10:30 AM|10:30 AM"></time></li>
+        <li data-s="••>"><i></i><span>Call the dentist</span><time data-t="||→ Mon, Dec 7"></time></li>
+        <li data-s="•××"><i></i><span>Groceries</span><time data-t="|6:15 PM|6:15 PM"></time></li>
+      </ul>
+      <p class="j-key">• to do &nbsp; × done &nbsp; &gt; migrated &nbsp; ○ an event</p>
+    </figure>
+  </div>
+</section>
+<section class="block after">
+  <p class="big words reveal">Over weeks and months, those days add up. Time machine shows what you wrote on this day in past years, and Habits shows the streaks and measures you keep in your notes.</p>
+</section>
+
+<section class="block">
+  <div class="intro reveal">
+    <h2>One action, <em>every card.</em></h2>
+  </div>
+</section>
+<section class="scrolly" data-steps="4" id="flow">
+  <div class="pin">
+    <ol class="steps">
+      <li>You start a 25-minute timer on a task.</li>
+      <li>When it ends, a 🍅 line goes into today's note.</li>
+      <li>You tick the task, and it's logged with the time.</li>
+      <li>Tonight, the day's log shows both. A year from now, Time machine shows you that day.</li>
+    </ol>
+    <figure class="flow" aria-hidden="true">
+      <div class="card c-timer"><p class="c-title">Pomodoro</p><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="fill" cx="50" cy="50" r="44" pathLength="1"/></svg><b class="mins">25:00</b></div><p class="c-sub">Draft the intro</p></div>
+      <div class="card c-tasks"><p class="c-title">Tasks</p><ul><li class="t-main"><i></i>Draft the intro</li><li><i></i>Call the dentist</li><li><i></i>Groceries</li></ul></div>
+      <div class="card c-note"><p class="c-title">Today</p><p class="n-head">Log</p><ul><li>9:00 AM Coffee, inbox</li><li class="n-tomato">10:05 AM 🍅 Draft the intro</li><li class="n-done">10:12 AM × Draft the intro</li></ul></div>
+      <div class="card c-tm"><p class="c-title">Time machine</p><p class="tm-when">December 6, a year ago</p><ul><li>10:05 AM 🍅 Draft the intro</li><li>10:12 AM × Draft the intro</li></ul></div>
+    </figure>
+  </div>
+</section>
+
+<section class="block files">
+  <div class="intro reveal">
+    <h2>Your apps, <em>sharing one set of files.</em></h2>
+  </div>
+  <div class="files-grid">
+    <div class="files-copy">
+      <p class="big words">In Atrium, every app reads and writes the same plain text notes. A task is a line in a note, so the agenda can show it, the timer can time it and the journal can record it. Connections between apps don't have to be built one at a time: they come from sharing the same files.</p>
+      <p class="reveal">The same files open in any text editor, work with your own scripts, and can be read by an AI assistant you choose. Nothing is kept in a format only Atrium understands.</p>
+    </div>
+    <figure class="file reveal" aria-hidden="true">
+      <p class="file-name">2026-12-06.md</p>
+      <ol>
+        <li><code># Sunday, December 6</code></li>
+        <li><code>- 10:00 AM Standup</code><span>Agenda</span></li>
+        <li><code>- [x] Draft the intro</code><span>Tasks</span></li>
+        <li><code>- [&gt;] Call the dentist [[2026-12-07]]</code><span>Planner</span></li>
+        <li><code>## Log</code></li>
+        <li><code>- [10:05 AM] 🍅 Draft the intro</code><span>Pomodoro</span></li>
+        <li><code>- [10:12 AM] Draft the intro</code><span>Daily Log</span></li>
+        <li><code>- [6:15 PM] Groceries</code></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
 <section id="workspaces" class="block">
   <div class="intro reveal">
     <h2>Make it yours. <em>Then make another.</em></h2>
-    <p>One for work, one for Sunday, one for 2&nbsp;a.m. Every workspace keeps its own cards, layout and background. Here are a few we like, and three <a href="/sample-workspaces">ready to add to your vault</a>.</p>
+    <p>Atrium is built to be beautiful, and to look exactly the way you want. Lay out cards as tiles that fill the window or as columns, like a desk. Resize them, stack them or float one over the page. Behind them, set a picture or video from your vault, or paste a YouTube fireplace, rainy window or café and keep its sound if you like. Dim or blur it, and let it show through the cards as frosted glass. Give each workspace its own light or dark mode, and its own fonts and colours.</p>
+    <p>Make separate workspaces: one for work, one for writing, one for journaling. Each keeps its own cards, layout, background and look. Point at the workspace's name to switch. Start from one of the <a href="/sample-workspaces">sample workspaces</a>, or build your own from an empty page.</p>
   </div>
   <button class="tone reveal" id="tone" type="button" aria-pressed="false"><span>Dark</span><i aria-hidden="true"></i><span>Light</span></button>
   <div class="gallery" id="gallery"></div>
