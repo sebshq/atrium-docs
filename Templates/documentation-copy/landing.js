@@ -185,8 +185,7 @@ document.querySelectorAll('.reveal').forEach(n => io.observe(n));
         s.querySelectorAll('.steps li').forEach((li, i) => li.classList.toggle('on', i === step));
         if (s.id === 'bujo') setJournal(step);
       }
-      // The timer fills through its own step.
-      if (s.id === 'flow' && step === 0) s.style.setProperty('--timer', (p * n).toFixed(3));
+      // The timer counts down through its own step.
       if (s.id === 'flow') s.querySelector('.mins').textContent = step === 0 ? `${String(Math.ceil(25 * (1 - p * n))).padStart(2, '0')}:00` : '00:00';
     }
     for (const [p, ws] of texts) {

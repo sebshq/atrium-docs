@@ -90,10 +90,10 @@
       <li>Tonight, the day's log shows both. A year from now, Time machine shows you that day.</li>
     </ol>
     <figure class="flow" aria-hidden="true">
-      <div class="card c-timer"><p class="c-title">Pomodoro</p><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="fill" cx="50" cy="50" r="44" pathLength="1"/></svg><b class="mins">25:00</b></div><p class="c-sub">Draft the intro</p></div>
-      <div class="card c-tasks"><p class="c-title">Tasks</p><ul><li class="t-main"><i></i>Draft the intro</li><li><i></i>Call the dentist</li><li><i></i>Groceries</li></ul></div>
-      <div class="card c-note"><p class="c-title">Today</p><p class="n-head">Log</p><ul><li>9:00 AM Coffee, inbox</li><li class="n-tomato">10:05 AM 🍅 Draft the intro</li><li class="n-done">10:12 AM × Draft the intro</li></ul></div>
-      <div class="card c-tm"><p class="c-title">Time machine</p><p class="tm-when">December 6, a year ago</p><ul><li>10:05 AM 🍅 Draft the intro</li><li>10:12 AM × Draft the intro</li></ul></div>
+      <div class="card c-timer"><p class="c-head"><b>Pomodoro</b></p><p class="p-phase">Focus</p><b class="mins">25:00</b><p class="p-dots"><i></i><i></i><i></i><i></i></p><p class="p-task">Draft the intro</p></div>
+      <div class="card c-tasks"><p class="c-head"><b>Tasks</b><span class="t-count">3</span></p><ul><li class="t-main"><i></i><span>Draft the intro</span><small>Today</small></li><li><i></i><span>Call the dentist</span><small>Today</small></li><li><i></i><span>Groceries</span><small>Today</small></li></ul></div>
+      <div class="card c-note"><p class="c-head"><b>Daily Log</b><span>Sun, Dec 6</span></p><ul class="rows"><li><i><svg viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></i><time>9:00 AM</time><span>Coffee, inbox</span></li><li class="n-tomato"><i><svg viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></i><time>10:00 AM</time><span>🍅 Draft the intro</span></li><li class="n-done is-done"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg></i><time>10:27 AM</time><span>Draft the intro</span></li></ul></div>
+      <div class="card c-tm"><p class="c-head"><b>Time machine</b></p><p class="tm-head"><b>1 year ago</b><span>Sun, Dec 6, 2026</span></p><ul class="md"><li><span class="tm-time">[9:00 AM]</span> Coffee, inbox</li><li><span class="tm-time">[10:00 AM - 10:25 AM]</span> 🍅 Draft the intro</li><li class="task"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg></i><s><span class="tm-time">[10:27 AM]</span> Draft the intro</s></li></ul></div>
     </figure>
   </div>
 </section>
@@ -110,14 +110,13 @@
     <figure class="file reveal" aria-hidden="true">
       <p class="file-name">2026-12-06.md</p>
       <ol>
-        <li><code># Sunday, December 6</code></li>
-        <li><code>- 10:00 AM Standup</code><span>Agenda</span></li>
-        <li><code>- [x] Draft the intro</code><span>Tasks</span></li>
-        <li><code>- [&gt;] Call the dentist [[2026-12-07]]</code><span>Planner</span></li>
-        <li><code>## Log</code></li>
-        <li><code>- [10:05 AM] 🍅 Draft the intro</code><span>Pomodoro</span></li>
-        <li><code>- [10:12 AM] Draft the intro</code><span>Daily Log</span></li>
-        <li><code>- [6:15 PM] Groceries</code></li>
+        <li><code>- [10:00 AM - 10:30 AM] Standup</code><span>Agenda</span></li>
+        <li><code>- [ ] Groceries</code><span>Planner</span></li>
+        <li><code>- [&gt;] Call the dentist → [[2026-12-07]]</code><span>Tasks</span></li>
+        <li><code>**Log**</code></li>
+        <li><code>- [9:00 AM] Coffee, inbox</code><span>Daily Log</span></li>
+        <li><code>- [10:00 AM - 10:25 AM] 🍅 Draft the intro</code><span>Pomodoro</span></li>
+        <li><code>- [x] [10:27 AM] Draft the intro ([[Website]])</code><span>Tasks</span></li>
       </ol>
     </figure>
   </div>
