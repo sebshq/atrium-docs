@@ -61,14 +61,23 @@
       <li><b>Look back.</b> In the evening, the Daily Log shows what you did and the Planner shows what's left. Move an unfinished task to another day and it stays behind marked migrated, with a link to where it went, as in a paper journal.</li>
     </ol>
     <figure class="journal" aria-hidden="true">
-      <p class="j-date">Sunday, December 6</p>
-      <ul class="j-lines">
-        <li data-s="•××"><i></i><span>Draft the intro</span><time data-t="|9:42 AM|9:42 AM"></time></li>
-        <li data-s="○××"><i></i><span>10:00 AM Standup</span><time data-t="|10:30 AM|10:30 AM"></time></li>
-        <li data-s="••>"><i></i><span>Call the dentist</span><time data-t="||→ Mon, Dec 7"></time></li>
-        <li data-s="•××"><i></i><span>Groceries</span><time data-t="|6:15 PM|6:15 PM"></time></li>
-      </ul>
-      <p class="j-key">• to do &nbsp; × done &nbsp; &gt; migrated &nbsp; ○ an event</p>
+      <div class="card"><p class="c-head"><b>Planner</b><span>Sun, Dec 6</span></p>
+        <ul class="rows bj">
+          <li data-in="0" data-m="d"><i class="m"></i><time></time><span>Draft the intro</span><small>Website</small></li>
+          <li data-in="0" data-m="o"><i class="m"></i><time>10:00 AM</time><span>Standup</span><small></small></li>
+          <li data-in="012" data-m="dd&gt;" class="dentist"><i class="m"></i><time></time><span>Call the dentist</span><small data-r="||→ Mon, Dec 7"></small></li>
+          <li data-in="0" data-m="d"><i class="m"></i><time></time><span>Groceries</span><small></small></li>
+        </ul>
+      </div>
+      <div class="card"><p class="c-head"><b>Daily Log</b><span>Sun, Dec 6</span></p>
+        <ul class="rows bj">
+          <li data-in="012"><i><svg viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></i><time>9:00 AM</time><span>Coffee, inbox</span><small></small></li>
+          <li data-in="12" data-m="x" class="is-done"><i class="m"></i><time>9:42 AM</time><span>Draft the intro</span><small>Website</small></li>
+          <li data-in="12" data-m="O" class="is-done"><i class="m"></i><time>10:00 AM</time><span>Standup</span><small></small></li>
+          <li data-in="12" data-m="x" class="is-done"><i class="m"></i><time>6:15 PM</time><span>Groceries</span><small></small></li>
+        </ul>
+      </div>
+      <p class="j-key"><span><i class="m" data-k="d"></i>to do</span><span><i class="m" data-k="x"></i>done</span><span><i class="m" data-k="&gt;"></i>migrated</span><span><i class="m" data-k="o"></i>an event</span><span><i class="m" data-k="O"></i>an event done</span></p>
     </figure>
   </div>
 </section>

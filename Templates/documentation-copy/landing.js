@@ -128,13 +128,19 @@ document.querySelectorAll('.reveal').forEach(n => io.observe(n));
     p.innerHTML = p.textContent.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<span class="w">${w}</span>`).join('');
     return [p, [...p.querySelectorAll('.w')]];
   });
-  // The journal's lines: a symbol and a time for each step.
-  const journal = [...document.querySelectorAll('#bujo .j-lines li')].map(li => ({ li, s: [...li.dataset.s], t: li.querySelector('time').dataset.t.split('|'), i: li.querySelector('i'), time: li.querySelector('time') }));
-  const setJournal = step => journal.forEach(({ li, s, t, i, time }) => {
-    if (i.textContent !== s[step]) { i.textContent = s[step]; i.classList.remove('flip'); void i.offsetWidth; i.classList.add('flip'); }
-    time.textContent = t[step] || '';
-    li.classList.toggle('done', s[step] === '×');
-    li.classList.toggle('moved', s[step] === '>');
+  // The journal: the Planner and the Daily Log, as Atrium draws them with bullet journal markers. Each line says in
+  // which steps it shows and its marker in each.
+  const journal = [...document.querySelectorAll('#bujo .bj li')];
+  const setJournal = step => journal.forEach(li => {
+    li.classList.toggle('gone', !li.dataset.in.includes(step));
+    const m = li.dataset.m, mark = li.querySelector('.m');
+    if (m && mark) {
+      const k = m[Math.min(step, m.length - 1)];
+      if (mark.dataset.k !== k) { mark.dataset.k = k; mark.classList.remove('flip'); void mark.offsetWidth; mark.classList.add('flip'); }
+    }
+    const r = li.querySelector('small[data-r]');
+    if (r) r.textContent = r.dataset.r.split('|')[step] || '';
+    li.classList.toggle('moved', mark?.dataset.k === '>');
   });
   setJournal(reduce ? 2 : 0);
   // The file's lines come in once it's in view.
